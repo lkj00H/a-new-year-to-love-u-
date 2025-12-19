@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>to her ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(#0b1d2a, #1b3b4f);
+    overflow: hidden;
+    color: white;
+}
+
+#startBtn {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(#0b1d2a, #1b3b4f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+#startBtn button {
+    font-size: 24px;
+    padding: 20px 45px;
+    border: none;
+    border-radius: 50px;
+    background: #e63946;
+    color: white;
+    cursor: pointer;
+}
+
+#nameIntro {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    text-shadow: 0 0 25px pink;
+    background: linear-gradient(#0b1d2a, #1b3b4f);
+    z-index: 5;
+}
+
+#content {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.slide {
+    display: none;
+    text-align: center;
+    font-size: 28px;
+    max-width: 90%;
+    animation: softFade 1.2s ease;
+}
+
+@keyframes softFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fall {
+    position: fixed;
+    top: -10px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.fall-img {
+    position: fixed;
+    top: -120px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    animation: fall linear infinite;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startBtn">
+    <button onclick="startShow()">start 🎶</button>
+</div>
+
+<div id="nameIntro"></div>
+
+<audio id="music" loop>
+    <source src="hany1234.mp3" type="audio/mpeg">
+</audio>
+
+<div id="content">
+    <div class="slide">
+        Dimyanaaa ya alpiii  
+        awl 7aga entii w74aniii awii awii  
+        tany 7aga b2a 3awz a2olk en Ana b7bkkk awiii awiii  
+        w rbna y5lekiii leyaaa ya 7elwaaa  
+        w tfdlii m3aya tol el 3omr  
+        yarb da5len sana gdeda sawaaa  
+        hatkon to7faa inshallah  
+        w entiii m3aya fehaa w Ana m3akii feha  
+        b7bkkkkkk 😘❤️
+    </div>
+
+    <div class="slide">
+        happy new year 3lekii ya alpii  
+        rbna y5lekiii leya ya b2rtiii  
+        w nd5l kol sana sawaaa 🎆💖
+    </div>
+
+    <div class="slide">
+        b7bkkkkk ya 7bibitii  
+        love uuuu 💕
+    </div>
+</div>
+
+<script>
+const loverName = "Dimyana 7bibtii ❤️";
+
+
+function startShow() {
+    document.getElementById("startBtn").style.display = "none";
+
+    const nameIntro = document.getElementById("nameIntro");
+    nameIntro.innerText = loverName;
+    nameIntro.style.display = "flex";
+
+    setTimeout(() => {
+        nameIntro.style.display = "none";
+        document.getElementById("content").style.display = "flex";
+        document.getElementById("music").play().catch(()=>{});
+        showSlides();
+        createFalling();
+    }, 3000);
+}
+
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlides() {
+    slides.forEach(s => s.style.display = "none");
+    slides[index].style.display = "block";
+
+    index = (index + 1) % slides.length;
+    setTimeout(showSlides, 20000);
+}
+
+function createFalling() {
+
+    for (let i = 0; i < 60; i++) {
+        let el = document.createElement("div");
+        el.className = "fall";
+        el.innerHTML = Math.random() > 0.7 ? "💖" : "❄";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (4 + Math.random() * 6) + "s";
+        el.style.fontSize = (14 + Math.random() * 20) + "px";
+        document.body.appendChild(el);
+    }
+
+    for (let i = 0; i < 8; i++) {
+        let img = document.createElement("img");
+        img.src = images[Math.floor(Math.random() * images.length)];
+        img.className = "fall-img";
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.animationDuration = (6 + Math.random() * 8) + "s";
+        img.style.animationDelay = Math.random() * 5 + "s";
+        img.style.width = (90 + Math.random() * 80) + "px";
+        document.body.appendChild(img);
+    }
+}
+</script>
+
+</body>
+</html>
